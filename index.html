@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-motion="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="description" content="Three quiet frames follow bromine into a glass vessel and a sulfur reaction to its final burst.">
+  <meta property="og:title" content="Chemical Archive — Three states in glass">
+  <meta property="og:description" content="A three-stage visual archive of bromine, sulfur and glass.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/chemical/empty-vessel.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Chemical Archive — Three states in glass</title>
+  <link rel="icon" href="assets/chemical/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/chemical/SOUTHGHETTO.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#stage">Skip to the archive</a>
+  <main id="top">
+    <!-- Plan: software / three-stage chemical media archive. White editorial ground, SOUTHGHETTO display face, supplied vessel photography and two supplied films. The reference screenshot is not embedded; its webcam overlay is excluded. -->
+    <div class="experience" id="experience">
+      <section class="stage" id="stage" data-stage="0" data-enter aria-labelledby="stageTitle">
+        <header class="topline">
+          <a class="archive-badge" href="#top" aria-label="Chemical Archive — начало">
+            <span class="archive-badge__mark" aria-hidden="true"></span>
+            <span>CHEMICAL ARCHIVE</span>
+          </a>
+          <div class="stage-counter" id="stageCounter" aria-label="Stage 01 of 03">
+            <span id="counterCurrent">01</span><span class="stage-counter__dash">—</span><span>03</span>
+          </div>
+        </header>
+
+        <div class="stage__media" aria-label="Объект и видео текущего этапа">
+          <img class="visual visual--empty" id="emptyVessel" src="assets/chemical/empty-vessel.jpg" alt="Empty clear glass carafe on a white background">
+          <video class="visual visual--bromine" id="bromineVideo" muted playsinline preload="auto" poster="assets/chemical/empty-vessel.jpg" aria-label="Dark reddish-brown bromine is poured into the glass vessel">
+            <source src="assets/chemical/bromine-pour.mp4" type="video/mp4">
+          </video>
+          <img class="visual visual--bromine-still" id="bromineStill" src="assets/chemical/bromine-still.jpg" alt="Glass carafe holding dark red liquid bromine">
+          <img class="visual visual--reaction-still" id="reactionStill" src="assets/chemical/reaction-frame.jpg" alt="Glass carafe with bromine and sulfur at the opening of the reaction video">
+          <video class="visual visual--reaction" id="reactionVideo" muted playsinline preload="auto" poster="assets/chemical/reaction-frame.jpg" aria-label="Sulfur is added to the vessel; the reaction ends in a burst of glass">
+            <source src="assets/chemical/reaction.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <div class="editorial" id="editorial" aria-live="polite" aria-atomic="true">
+          <p class="editorial__label"><span id="stageLabel">ARCHIVE OBJECT</span> <span>/ <span id="stageOrdinal">01</span></span></p>
+          <h1 class="editorial__title" id="stageTitle">
+            <span id="titleLineOne">EMPTY</span>
+            <span id="titleLineTwo">VESSEL</span>
+            <span class="editorial__symbol" id="titleSymbol" hidden></span>
+          </h1>
+          <p class="editorial__description" id="stageDescription">A clear glass vessel.<br>A quiet beginning.</p>
+        </div>
+
+        <aside class="element-table" aria-label="Compact periodic table">
+          <p class="element-table__label">ELEMENTS IN FRAME</p>
+          <div class="element-table__grid">
+            <span class="element-cell element-cell--h"><span class="element-cell__number">1</span><span class="element-cell__symbol">H</span></span>
+            <span class="element-cell element-cell--he"><span class="element-cell__number">2</span><span class="element-cell__symbol">He</span></span>
+            <span class="element-cell element-cell--c"><span class="element-cell__number">6</span><span class="element-cell__symbol">C</span></span>
+            <span class="element-cell element-cell--n"><span class="element-cell__number">7</span><span class="element-cell__symbol">N</span></span>
+            <span class="element-cell element-cell--o"><span class="element-cell__number">8</span><span class="element-cell__symbol">O</span></span>
+            <span class="element-cell element-cell--f"><span class="element-cell__number">9</span><span class="element-cell__symbol">F</span></span>
+            <button class="element-cell element-cell--interactive element-cell--s" id="sulfurCell" type="button" data-jump="2" aria-label="Jump to stage 03: sulfur, atomic number 16" aria-pressed="false" title="16 · Sulfur">
+              <span class="element-cell__number">16</span><span class="element-cell__symbol">S</span>
+            </button>
+            <span class="element-cell element-cell--cl"><span class="element-cell__number">17</span><span class="element-cell__symbol">Cl</span></span>
+            <button class="element-cell element-cell--interactive element-cell--br" id="bromineCell" type="button" data-jump="1" aria-label="Jump to stage 02: bromine, atomic number 35" aria-pressed="false" title="35 · Bromine">
+              <span class="element-cell__number">35</span><span class="element-cell__symbol">Br</span>
+            </button>
+          </div>
+        </aside>
+
+        <div class="progress-area">
+          <p class="scroll-cue" id="scrollCue">SCROLL TO MOVE THROUGH THE ARCHIVE <span aria-hidden="true">↓</span></p>
+          <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Archive progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="progress-track__fill" id="progressFill"></span>
+            <span class="progress-track__ticks" aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="scroll-steps" aria-hidden="true">
+        <div class="scroll-step"></div>
+        <div class="scroll-step"></div>
+        <div class="scroll-step"></div>
+      </div>
+    </div>
+  </main>
+  <script src="js.main.js" defer></script>
+</body>
+</html>

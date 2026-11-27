@@ -1,0 +1,13 @@
+/AGENTS.md
+/CLAUDE.md
+/.taste-skill/
+/assets/*
+!/assets/chemical/
+/assets/chemical/*
+!/assets/chemical/SOUTHGHETTO.ttf
+!/assets/chemical/bromine-pour.mp4
+!/assets/chemical/bromine-still.jpg
+!/assets/chemical/empty-vessel.jpg
+!/assets/chemical/favicon.svg
+!/assets/chemical/reaction-frame.jpg
+!/assets/chemical/reaction.mp4
