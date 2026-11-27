@@ -1,95 +1,158 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="soft" data-motion="">
+<html lang="ru" data-type="software" data-radius="sharp" data-motion="">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#10110f">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
-  <meta name="description" content="Three quiet frames follow bromine into a glass vessel and a sulfur reaction to its final burst.">
-  <meta property="og:title" content="Chemical Archive — Three states in glass">
-  <meta property="og:description" content="A three-stage visual archive of bromine, sulfur and glass.">
+  <meta name="description" content="Личный медиаархив: тайга, гроза, ночной Bugatti, вспышка и три сцены химического опыта.">
+  <meta property="og:title" content="АРХИВ / Собранные кадры">
+  <meta property="og:description" content="Десять полноэкранных сцен из пяти историй.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/chemical/empty-vessel.jpg">
+  <meta property="og:image" content="assets/mountain-lake.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Chemical Archive — Three states in glass</title>
+  <title>АРХИВ · Собранные кадры</title>
   <link rel="icon" href="assets/chemical/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/chemical/SOUTHGHETTO.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#stage">Skip to the archive</a>
-  <main id="top">
-    <!-- Plan: software / three-stage chemical media archive. White editorial ground, SOUTHGHETTO display face, supplied vessel photography and two supplied films. The reference screenshot is not embedded; its webcam overlay is excluded. -->
-    <div class="experience" id="experience">
-      <section class="stage" id="stage" data-stage="0" data-enter aria-labelledby="stageTitle">
-        <header class="topline">
-          <a class="archive-badge" href="#top" aria-label="Chemical Archive — начало">
-            <span class="archive-badge__mark" aria-hidden="true"></span>
-            <span>CHEMICAL ARCHIVE</span>
-          </a>
-          <div class="stage-counter" id="stageCounter" aria-label="Stage 01 of 03">
-            <span id="counterCurrent">01</span><span class="stage-counter__dash">—</span><span>03</span>
-          </div>
-        </header>
+  <a class="skip-link" href="#frame-01">К содержимому</a>
+  <header class="masthead" aria-label="Навигация по архиву">
+    <a class="brand" href="#frame-01" aria-label="Архив: начало">
+      <span class="brand__seal" aria-hidden="true">А</span>
+      <span class="brand__name">АРХИВ <i>/</i> 2026</span>
+    </a>
+    <nav class="chapters" aria-label="Истории">
+      <a href="#frame-01">Тайга</a>
+      <a href="#frame-05">Гроза</a>
+      <a href="#frame-06">Bugatti</a>
+      <a href="#frame-07">Вспышка</a>
+      <a href="#frame-08">Химия</a>
+    </nav>
+    <div class="frame-counter" aria-live="polite" aria-label="Кадр 01 из 10"><span id="counterCurrent">01</span><i>/</i>10</div>
+  </header>
 
-        <div class="stage__media" aria-label="Объект и видео текущего этапа">
-          <img class="visual visual--empty" id="emptyVessel" src="assets/chemical/empty-vessel.jpg" alt="Empty clear glass carafe on a white background">
-          <video class="visual visual--bromine" id="bromineVideo" muted playsinline preload="auto" poster="assets/chemical/empty-vessel.jpg" aria-label="Dark reddish-brown bromine is poured into the glass vessel">
-            <source src="assets/chemical/bromine-pour.mp4" type="video/mp4">
-          </video>
-          <img class="visual visual--bromine-still" id="bromineStill" src="assets/chemical/bromine-still.jpg" alt="Glass carafe holding dark red liquid bromine">
-          <img class="visual visual--reaction-still" id="reactionStill" src="assets/chemical/reaction-frame.jpg" alt="Glass carafe with bromine and sulfur at the opening of the reaction video">
-          <video class="visual visual--reaction" id="reactionVideo" muted playsinline preload="auto" poster="assets/chemical/reaction-frame.jpg" aria-label="Sulfur is added to the vessel; the reaction ends in a burst of glass">
-            <source src="assets/chemical/reaction.mp4" type="video/mp4">
-          </video>
-        </div>
-
-        <div class="editorial" id="editorial" aria-live="polite" aria-atomic="true">
-          <p class="editorial__label"><span id="stageLabel">ARCHIVE OBJECT</span> <span>/ <span id="stageOrdinal">01</span></span></p>
-          <h1 class="editorial__title" id="stageTitle">
-            <span id="titleLineOne">EMPTY</span>
-            <span id="titleLineTwo">VESSEL</span>
-            <span class="editorial__symbol" id="titleSymbol" hidden></span>
-          </h1>
-          <p class="editorial__description" id="stageDescription">A clear glass vessel.<br>A quiet beginning.</p>
-        </div>
-
-        <aside class="element-table" aria-label="Compact periodic table">
-          <p class="element-table__label">ELEMENTS IN FRAME</p>
-          <div class="element-table__grid">
-            <span class="element-cell element-cell--h"><span class="element-cell__number">1</span><span class="element-cell__symbol">H</span></span>
-            <span class="element-cell element-cell--he"><span class="element-cell__number">2</span><span class="element-cell__symbol">He</span></span>
-            <span class="element-cell element-cell--c"><span class="element-cell__number">6</span><span class="element-cell__symbol">C</span></span>
-            <span class="element-cell element-cell--n"><span class="element-cell__number">7</span><span class="element-cell__symbol">N</span></span>
-            <span class="element-cell element-cell--o"><span class="element-cell__number">8</span><span class="element-cell__symbol">O</span></span>
-            <span class="element-cell element-cell--f"><span class="element-cell__number">9</span><span class="element-cell__symbol">F</span></span>
-            <button class="element-cell element-cell--interactive element-cell--s" id="sulfurCell" type="button" data-jump="2" aria-label="Jump to stage 03: sulfur, atomic number 16" aria-pressed="false" title="16 · Sulfur">
-              <span class="element-cell__number">16</span><span class="element-cell__symbol">S</span>
-            </button>
-            <span class="element-cell element-cell--cl"><span class="element-cell__number">17</span><span class="element-cell__symbol">Cl</span></span>
-            <button class="element-cell element-cell--interactive element-cell--br" id="bromineCell" type="button" data-jump="1" aria-label="Jump to stage 02: bromine, atomic number 35" aria-pressed="false" title="35 · Bromine">
-              <span class="element-cell__number">35</span><span class="element-cell__symbol">Br</span>
-            </button>
-          </div>
-        </aside>
-
-        <div class="progress-area">
-          <p class="scroll-cue" id="scrollCue">SCROLL TO MOVE THROUGH THE ARCHIVE <span aria-hidden="true">↓</span></p>
-          <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Archive progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <span class="progress-track__fill" id="progressFill"></span>
-            <span class="progress-track__ticks" aria-hidden="true"></span>
-          </div>
-        </div>
-      </section>
-
-      <div class="scroll-steps" aria-hidden="true">
-        <div class="scroll-step"></div>
-        <div class="scroll-step"></div>
-        <div class="scroll-step"></div>
+  <main id="archive">
+    <!-- План: software / интерактивный личный медиаархив. Нейтральный интерфейс, цвет дают только приложенные материалы. Герой: видео тайги; оригинальные источники сохранены без перекодирования. -->
+    <section class="frame frame--forest is-active" id="frame-01" data-frame="0" data-family="taiga" aria-labelledby="title-01">
+      <video class="frame__media" muted playsinline autoplay loop preload="auto" poster="assets/mountain-lake.jpg" aria-label="Полёт камеры над хвойным лесом">
+        <source src="assets/forest-flight.mp4" type="video/mp4">
+      </video>
+      <div class="frame__shade"></div>
+      <div class="frame__meta"><span>ЛАНДШАФТЫ</span></div>
+      <div class="hero-type">
+        <p class="kicker">СОБРАННЫЕ КАДРЫ</p>
+        <h1 id="title-01">ТАЙГА</h1>
+        <p class="hero-type__sub">ЛЕС НА ВДОХЕ</p>
       </div>
-    </div>
+      <div class="frame__foot"><span>ЛЕС · ВЫСОТА · ТУМАН</span><span>ПРОКРУТИ, ЧТОБЫ СМЕНИТЬ КАДР <b>↓</b></span></div>
+    </section>
+
+    <section class="frame frame--mist" id="frame-02" data-frame="1" data-family="taiga" aria-labelledby="title-02">
+      <video class="frame__media" muted playsinline loop preload="none" poster="assets/mountain-lake.jpg" aria-label="Лесной край и спокойная вода">
+        <source src="assets/природа.mp4" type="video/mp4">
+      </video>
+      <div class="frame__shade frame__shade--left"></div>
+      <div class="frame__meta"><span>ЛАНДШАФТЫ</span></div>
+      <div class="editorial editorial--left"><h2 id="title-02">ЛЕСНОЕ<br>ЗЕРКАЛО</h2><p class="frame__copy">Вода держит небо, пока ветер не тронет гладь.</p></div>
+      <div class="frame__foot"><span>ПРИРОДА · ДВИЖЕНИЕ</span><span>СЛЕДУЮЩИЙ КАДР ↓</span></div>
+    </section>
+
+    <section class="frame frame--lake" id="frame-03" data-frame="2" data-family="taiga" aria-labelledby="title-03">
+      <img class="frame__media frame__media--still" src="assets/mountain-lake.jpg" alt="Горная вершина и хвойный лес отражаются в озере">
+      <div class="frame__shade frame__shade--bottom"></div>
+      <div class="frame__meta"><span>ЛАНДШАФТЫ</span></div>
+      <div class="editorial editorial--bottom"><h2 id="title-03">ТИШИНА<br>ВЫСОТЫ</h2></div>
+      <div class="frame__foot"><span>ГОРНОЕ ОЗЕРО</span><span></span></div>
+    </section>
+
+    <section class="frame frame--autumn" id="frame-04" data-frame="3" data-family="taiga" aria-labelledby="title-04">
+      <img class="frame__media frame__media--still" src="assets/autumn-lake.jpg" alt="Осенние деревья с золотой листвой над рекой">
+      <div class="frame__shade frame__shade--bottom"></div>
+      <div class="frame__meta"><span>ЛАНДШАФТЫ</span></div>
+      <div class="editorial editorial--bottom"><h2 id="title-04">ЗОЛОТАЯ<br>ОСЕНЬ</h2></div>
+      <div class="frame__foot"><span>ЛИСТЬЯ · ОТРАЖЕНИЕ</span><span></span></div>
+    </section>
+
+    <section class="frame frame--storm" id="frame-05" data-frame="4" data-family="storm" aria-labelledby="title-05">
+      <video class="frame__media" id="stormVideo" muted playsinline loop preload="none" poster="assets/storm-poster.jpg" aria-label="Непрерывное видео дождя и грозового неба">
+        <source src="assets/storm-rain.mp4" type="video/mp4">
+      </video>
+      <img class="storm-still storm-still--mid" src="assets/storm-mid.jpg" alt="" aria-hidden="true">
+      <img class="storm-still storm-still--end" src="assets/storm-end.jpg" alt="" aria-hidden="true">
+      <div class="frame__shade frame__shade--left"></div>
+      <div class="frame__meta"><span>АТМОСФЕРА</span></div>
+      <div class="editorial editorial--storm"><h2 id="title-05">ГРОЗА</h2></div>
+      <aside class="note-card"><span class="note-card__line"></span><p>Дождь собирает шум улицы в один низкий гул.</p><span class="note-card__stamp">ЗАПИСЬ 05</span></aside>
+      <div class="frame__foot"><span>ДОЖДЬ / ГРОМ</span><span>ВИДЕО ИДЁТ ПО КРУГУ</span></div>
+    </section>
+
+    <section class="frame frame--bugatti" id="frame-06" data-frame="5" data-family="bugatti" aria-labelledby="title-06">
+      <video class="frame__media bugatti__dark" id="bugattiDark" muted playsinline loop preload="none" poster="assets/bugatti-dark-poster.jpg" aria-label="Тёмный кадр Bugatti в ночи">
+        <source src="assets/bugatti-dark.mp4" type="video/mp4">
+      </video>
+      <video class="frame__media bugatti__light" id="bugattiLight" muted playsinline loop preload="none" poster="assets/bugatti-lit-poster.jpg" aria-label="Bugatti с включёнными фарами">
+        <source src="assets/bugatti-night.mp4" type="video/mp4">
+      </video>
+      <div class="bugatti__vignette"></div>
+      <div class="frame__meta"><span>НОЧНОЙ КАДР</span></div>
+      <div class="editorial editorial--car"><h2 id="title-06">BUGATTI</h2></div>
+      <div class="bugatti__hint"><span class="bugatti__dot"></span><span>ДВИГАЙ КУРСОР · ВКЛЮЧАЙ СВЕТ</span></div>
+      <div class="frame__foot"><span>НОЧЬ · ДОЖДЬ · СВЕТ</span><span>НАВЕДИ НА ФАРЫ</span></div>
+    </section>
+
+    <section class="frame frame--energy" id="frame-07" data-frame="6" data-family="energy" aria-labelledby="title-07">
+      <div class="energy__ground" aria-hidden="true"></div>
+      <video class="frame__media energy__wave" id="waveVideo" muted playsinline preload="none" poster="assets/man-poster.png" aria-label="Человек поднимает руки перед вспышкой">
+        <source src="assets/wave.mp4" type="video/mp4">
+      </video>
+      <video class="frame__media energy__burst" id="burstVideo" muted playsinline preload="none" poster="assets/energy-burst.jpg" aria-label="Яркая синяя вспышка">
+        <source src="assets/burst.mp4" type="video/mp4">
+      </video>
+      <img class="energy__flash" id="energyFlash" src="assets/energy-burst.jpg" alt="" aria-hidden="true">
+      <div class="energy__shade"></div>
+      <div class="frame__meta"><span>ОДИН МОМЕНТ</span></div>
+      <p class="energy-caption energy-caption--start" id="energyCaption">ПЕРЕД ВСПЫШКОЙ</p>
+      <p class="energy-caption energy-caption--burst" id="flashCaption" aria-live="polite">ВСПЫШКА</p>
+      <p class="energy-caption energy-caption--end" id="burstCaption" aria-live="polite">Б-БДЫЩ!!</p>
+      <div class="frame__foot"><span>ЧЕЛОВЕК · ВСПЫШКА</span><span id="spaceCue">ПРОБЕЛ · ЗАПУСТИТЬ МОМЕНТ</span></div>
+    </section>
+
+    <section class="frame frame--chem frame--vessel" id="frame-08" data-frame="7" data-family="chemistry" aria-labelledby="title-08">
+      <div class="chem__header"><a class="chem__badge" href="#frame-08"><span class="chem__mark">✳</span> CHEMICAL ARCHIVE</a><span class="chem__counter">01 <i>—</i> 03</span></div>
+      <img class="chem__object" src="assets/chemical/empty-vessel.jpg" alt="Пустой стеклянный сосуд на белом фоне">
+      <div class="chem__copy"><h2 id="title-08">ПУСТОЙ<br>СОСУД</h2><p class="frame__copy">Прозрачное стекло. Начальная точка последовательности.</p></div>
+      <div class="chem__elements" aria-label="Элементы в архиве"><span>16 <b>S</b></span><span>35 <b>Br</b></span></div>
+      <div class="chem__foot"><span>ХИМИЧЕСКАЯ КОЛЛЕКЦИЯ</span><span>ПРОКРУТКА · СЛЕДУЮЩАЯ СТАДИЯ</span></div>
+    </section>
+
+    <section class="frame frame--chem frame--bromine" id="frame-09" data-frame="8" data-family="chemistry" aria-labelledby="title-09">
+      <div class="chem__header"><a class="chem__badge" href="#frame-08"><span class="chem__mark">✳</span> CHEMICAL ARCHIVE</a><span class="chem__counter">02 <i>—</i> 03</span></div>
+      <video class="chem__object chem__video" id="bromineVideo" muted playsinline preload="none" poster="assets/chemical/bromine-still.jpg" aria-label="В сосуд наливают жидкий бром">
+        <source src="assets/chemical/bromine-pour.mp4" type="video/mp4">
+      </video>
+      <img class="chem__after" id="bromineStill" src="assets/chemical/bromine-still.jpg" alt="Стеклянный сосуд с тёмно-красным жидким бромом">
+      <div class="chem__copy"><h2 id="title-09">ЖИДКИЙ<br>БРОМ <span>(Br)</span></h2><p class="frame__copy">Тёмно-красная жидкость занимает основание сосуда.</p></div>
+      <div class="chem__elements chem__elements--active"><span>16 <b>S</b></span><span class="is-active">35 <b>Br</b></span></div>
+      <div class="chem__foot"><span>ХИМИЧЕСКАЯ КОЛЛЕКЦИЯ</span><span>СТАДИЯ 02</span></div>
+    </section>
+
+    <section class="frame frame--chem frame--reaction" id="frame-10" data-frame="9" data-family="chemistry" aria-labelledby="title-10">
+      <div class="chem__header"><a class="chem__badge" href="#frame-08"><span class="chem__mark">✳</span> CHEMICAL ARCHIVE</a><span class="chem__counter">03 <i>—</i> 03</span></div>
+      <img class="chem__reaction-still" src="assets/chemical/reaction-poster.jpg" alt="Стеклянный сосуд с бромом и серой перед реакцией">
+      <video class="chem__object chem__video" id="reactionVideo" muted playsinline preload="none" poster="assets/chemical/reaction-poster.jpg" aria-label="Сера и бром в финальной сцене опыта">
+        <source src="assets/chemical/reaction.mp4" type="video/mp4">
+      </video>
+      <div class="chem__copy"><h2 id="title-10">РЕАКЦИЯ<br>СЕРЫ <span>(Br + S)</span></h2><p class="frame__copy">Последовательность заканчивается резкой вспышкой и разлетающимся стеклом.</p></div>
+      <div class="chem__elements chem__elements--active"><span class="is-active">16 <b>S</b></span><span class="is-active">35 <b>Br</b></span></div>
+      <div class="chem__foot"><span>ХИМИЧЕСКАЯ КОЛЛЕКЦИЯ</span><span>КОНЕЦ ПОСЛЕДОВАТЕЛЬНОСТИ</span></div>
+    </section>
   </main>
+
+  <div class="progress-area" aria-hidden="true"><div class="progress-track"><span class="progress-track__fill" id="progressFill"></span><span class="progress-track__ticks"></span></div></div>
+  <div class="nav-arrows" aria-label="Управление кадрами"><button type="button" id="previousFrame" aria-label="Предыдущий кадр">↑</button><button type="button" id="nextFrame" aria-label="Следующий кадр">↓</button></div>
   <script src="js.main.js" defer></script>
 </body>
 </html>
