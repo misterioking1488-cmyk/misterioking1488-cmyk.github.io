@@ -1,158 +1,56 @@
 <!doctype html>
-<html lang="ru" data-type="software" data-radius="sharp" data-motion="">
+<html lang="ru" data-type="software">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#10110f">
+  <meta name="theme-color" content="#07080b">
   <meta name="page-type" content="software">
-  <meta name="site-kind" content="software">
-  <meta name="description" content="Личный медиаархив: тайга, гроза, ночной Bugatti, вспышка и три сцены химического опыта.">
-  <meta property="og:title" content="АРХИВ / Собранные кадры">
-  <meta property="og:description" content="Десять полноэкранных сцен из пяти историй.">
+  <meta name="site-kind" content="gaming">
+  <meta name="description" content="Два бокса над облаками. Выберите один правой кнопкой мыши и загляните внутрь.">
+  <meta property="og:title" content="Выбирай бокс">
+  <meta property="og:description" content="Два бокса. Один выбор. Интерактивная сцена над облаками.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/mountain-lake.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <title>АРХИВ · Собранные кадры</title>
-  <link rel="icon" href="assets/chemical/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/chemical/SOUTHGHETTO.ttf" as="font" type="font/ttf" crossorigin>
+  <meta property="og:image" content="assets/boxes/Two_pillars_with_closed_boxes_fce5579c_2K.jpg">
+  <title>Выбирай бокс</title>
+  <link rel="icon" href="assets/boxes/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="js.main.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#frame-01">К содержимому</a>
-  <header class="masthead" aria-label="Навигация по архиву">
-    <a class="brand" href="#frame-01" aria-label="Архив: начало">
-      <span class="brand__seal" aria-hidden="true">А</span>
-      <span class="brand__name">АРХИВ <i>/</i> 2026</span>
-    </a>
-    <nav class="chapters" aria-label="Истории">
-      <a href="#frame-01">Тайга</a>
-      <a href="#frame-05">Гроза</a>
-      <a href="#frame-06">Bugatti</a>
-      <a href="#frame-07">Вспышка</a>
-      <a href="#frame-08">Химия</a>
-    </nav>
-    <div class="frame-counter" aria-live="polite" aria-label="Кадр 01 из 10"><span id="counterCurrent">01</span><i>/</i>10</div>
-  </header>
-
-  <main id="archive">
-    <!-- План: software / интерактивный личный медиаархив. Нейтральный интерфейс, цвет дают только приложенные материалы. Герой: видео тайги; оригинальные источники сохранены без перекодирования. -->
-    <section class="frame frame--forest is-active" id="frame-01" data-frame="0" data-family="taiga" aria-labelledby="title-01">
-      <video class="frame__media" muted playsinline autoplay loop preload="auto" poster="assets/mountain-lake.jpg" aria-label="Полёт камеры над хвойным лесом">
-        <source src="assets/forest-flight.mp4" type="video/mp4">
-      </video>
-      <div class="frame__shade"></div>
-      <div class="frame__meta"><span>ЛАНДШАФТЫ</span></div>
-      <div class="hero-type">
-        <p class="kicker">СОБРАННЫЕ КАДРЫ</p>
-        <h1 id="title-01">ТАЙГА</h1>
-        <p class="hero-type__sub">ЛЕС НА ВДОХЕ</p>
+  <!-- Gaming: supplied film is the complete scene. Client's obsidian/amber palette,
+       fixed 16:9 composition, no extra sections, title already baked into the film. -->
+  <main class="experience" id="experience" data-state="idle">
+    <h1 class="sr-only">Выбирай бокс</h1>
+    <div class="ambient" aria-hidden="true"></div>
+    <section class="scene" aria-label="Два бокса над облаками" aria-describedby="instructions">
+      <img class="scene__poster" src="assets/boxes/Two_pillars_with_closed_boxes_fce5579c_2K.jpg" alt="Два закрытых бокса на каменных колоннах над облаками на рассвете" fetchpriority="high">
+      <video id="clouds" class="scene__video scene__video--background" src="assets/boxes/Clouds_drifting_over_mountain_pi%E2%80%A6_f5678065.mp4" poster="assets/boxes/Two_pillars_with_closed_boxes_fce5579c_2K.jpg" preload="auto" muted playsinline autoplay loop disablepictureinpicture aria-hidden="true"></video>
+      <video id="left-video" class="scene__video scene__video--choice" src="assets/boxes/%D0%BB%D0%B5%D0%B2%D0%BE.mp4" preload="auto" muted playsinline disablepictureinpicture aria-hidden="true"></video>
+      <video id="right-video" class="scene__video scene__video--choice" src="assets/boxes/%D0%BF%D1%80%D0%B0%D0%B2%D0%BE.mp4" preload="auto" muted playsinline disablepictureinpicture aria-hidden="true"></video>
+      <div class="scene__vignette" aria-hidden="true"></div>
+      <div class="hotspots" id="hotspots">
+        <button class="hotspot hotspot--left" type="button" data-choice="left" aria-label="Открыть левый бокс" aria-describedby="instructions">
+          <span class="hotspot__target" aria-hidden="true"><span class="hotspot__label">ЛЕВЫЙ БОКС</span></span>
+        </button>
+        <button class="hotspot hotspot--right" type="button" data-choice="right" aria-label="Открыть правый бокс" aria-describedby="instructions">
+          <span class="hotspot__target" aria-hidden="true"><span class="hotspot__label">ПРАВЫЙ БОКС</span></span>
+        </button>
       </div>
-      <div class="frame__foot"><span>ЛЕС · ВЫСОТА · ТУМАН</span><span>ПРОКРУТИ, ЧТОБЫ СМЕНИТЬ КАДР <b>↓</b></span></div>
     </section>
-
-    <section class="frame frame--mist" id="frame-02" data-frame="1" data-family="taiga" aria-labelledby="title-02">
-      <video class="frame__media" muted playsinline loop preload="none" poster="assets/mountain-lake.jpg" aria-label="Лесной край и спокойная вода">
-        <source src="assets/природа.mp4" type="video/mp4">
-      </video>
-      <div class="frame__shade frame__shade--left"></div>
-      <div class="frame__meta"><span>ЛАНДШАФТЫ</span></div>
-      <div class="editorial editorial--left"><h2 id="title-02">ЛЕСНОЕ<br>ЗЕРКАЛО</h2><p class="frame__copy">Вода держит небо, пока ветер не тронет гладь.</p></div>
-      <div class="frame__foot"><span>ПРИРОДА · ДВИЖЕНИЕ</span><span>СЛЕДУЮЩИЙ КАДР ↓</span></div>
-    </section>
-
-    <section class="frame frame--lake" id="frame-03" data-frame="2" data-family="taiga" aria-labelledby="title-03">
-      <img class="frame__media frame__media--still" src="assets/mountain-lake.jpg" alt="Горная вершина и хвойный лес отражаются в озере">
-      <div class="frame__shade frame__shade--bottom"></div>
-      <div class="frame__meta"><span>ЛАНДШАФТЫ</span></div>
-      <div class="editorial editorial--bottom"><h2 id="title-03">ТИШИНА<br>ВЫСОТЫ</h2></div>
-      <div class="frame__foot"><span>ГОРНОЕ ОЗЕРО</span><span></span></div>
-    </section>
-
-    <section class="frame frame--autumn" id="frame-04" data-frame="3" data-family="taiga" aria-labelledby="title-04">
-      <img class="frame__media frame__media--still" src="assets/autumn-lake.jpg" alt="Осенние деревья с золотой листвой над рекой">
-      <div class="frame__shade frame__shade--bottom"></div>
-      <div class="frame__meta"><span>ЛАНДШАФТЫ</span></div>
-      <div class="editorial editorial--bottom"><h2 id="title-04">ЗОЛОТАЯ<br>ОСЕНЬ</h2></div>
-      <div class="frame__foot"><span>ЛИСТЬЯ · ОТРАЖЕНИЕ</span><span></span></div>
-    </section>
-
-    <section class="frame frame--storm" id="frame-05" data-frame="4" data-family="storm" aria-labelledby="title-05">
-      <video class="frame__media" id="stormVideo" muted playsinline loop preload="none" poster="assets/storm-poster.jpg" aria-label="Непрерывное видео дождя и грозового неба">
-        <source src="assets/storm-rain.mp4" type="video/mp4">
-      </video>
-      <img class="storm-still storm-still--mid" src="assets/storm-mid.jpg" alt="" aria-hidden="true">
-      <img class="storm-still storm-still--end" src="assets/storm-end.jpg" alt="" aria-hidden="true">
-      <div class="frame__shade frame__shade--left"></div>
-      <div class="frame__meta"><span>АТМОСФЕРА</span></div>
-      <div class="editorial editorial--storm"><h2 id="title-05">ГРОЗА</h2></div>
-      <aside class="note-card"><span class="note-card__line"></span><p>Дождь собирает шум улицы в один низкий гул.</p><span class="note-card__stamp">ЗАПИСЬ 05</span></aside>
-      <div class="frame__foot"><span>ДОЖДЬ / ГРОМ</span><span>ВИДЕО ИДЁТ ПО КРУГУ</span></div>
-    </section>
-
-    <section class="frame frame--bugatti" id="frame-06" data-frame="5" data-family="bugatti" aria-labelledby="title-06">
-      <video class="frame__media bugatti__dark" id="bugattiDark" muted playsinline loop preload="none" poster="assets/bugatti-dark-poster.jpg" aria-label="Тёмный кадр Bugatti в ночи">
-        <source src="assets/bugatti-dark.mp4" type="video/mp4">
-      </video>
-      <video class="frame__media bugatti__light" id="bugattiLight" muted playsinline loop preload="none" poster="assets/bugatti-lit-poster.jpg" aria-label="Bugatti с включёнными фарами">
-        <source src="assets/bugatti-night.mp4" type="video/mp4">
-      </video>
-      <div class="bugatti__vignette"></div>
-      <div class="frame__meta"><span>НОЧНОЙ КАДР</span></div>
-      <div class="editorial editorial--car"><h2 id="title-06">BUGATTI</h2></div>
-      <div class="bugatti__hint"><span class="bugatti__dot"></span><span>ДВИГАЙ КУРСОР · ВКЛЮЧАЙ СВЕТ</span></div>
-      <div class="frame__foot"><span>НОЧЬ · ДОЖДЬ · СВЕТ</span><span>НАВЕДИ НА ФАРЫ</span></div>
-    </section>
-
-    <section class="frame frame--energy" id="frame-07" data-frame="6" data-family="energy" aria-labelledby="title-07">
-      <div class="energy__ground" aria-hidden="true"></div>
-      <video class="frame__media energy__wave" id="waveVideo" muted playsinline preload="none" poster="assets/man-poster.png" aria-label="Человек поднимает руки перед вспышкой">
-        <source src="assets/wave.mp4" type="video/mp4">
-      </video>
-      <video class="frame__media energy__burst" id="burstVideo" muted playsinline preload="none" poster="assets/energy-burst.jpg" aria-label="Яркая синяя вспышка">
-        <source src="assets/burst.mp4" type="video/mp4">
-      </video>
-      <img class="energy__flash" id="energyFlash" src="assets/energy-burst.jpg" alt="" aria-hidden="true">
-      <div class="energy__shade"></div>
-      <div class="frame__meta"><span>ОДИН МОМЕНТ</span></div>
-      <p class="energy-caption energy-caption--start" id="energyCaption">ПЕРЕД ВСПЫШКОЙ</p>
-      <p class="energy-caption energy-caption--burst" id="flashCaption" aria-live="polite">ВСПЫШКА</p>
-      <p class="energy-caption energy-caption--end" id="burstCaption" aria-live="polite">Б-БДЫЩ!!</p>
-      <div class="frame__foot"><span>ЧЕЛОВЕК · ВСПЫШКА</span><span id="spaceCue">ПРОБЕЛ · ЗАПУСТИТЬ МОМЕНТ</span></div>
-    </section>
-
-    <section class="frame frame--chem frame--vessel" id="frame-08" data-frame="7" data-family="chemistry" aria-labelledby="title-08">
-      <div class="chem__header"><a class="chem__badge" href="#frame-08"><span class="chem__mark">✳</span> CHEMICAL ARCHIVE</a><span class="chem__counter">01 <i>—</i> 03</span></div>
-      <img class="chem__object" src="assets/chemical/empty-vessel.jpg" alt="Пустой стеклянный сосуд на белом фоне">
-      <div class="chem__copy"><h2 id="title-08">ПУСТОЙ<br>СОСУД</h2><p class="frame__copy">Прозрачное стекло. Начальная точка последовательности.</p></div>
-      <div class="chem__elements" aria-label="Элементы в архиве"><span>16 <b>S</b></span><span>35 <b>Br</b></span></div>
-      <div class="chem__foot"><span>ХИМИЧЕСКАЯ КОЛЛЕКЦИЯ</span><span>ПРОКРУТКА · СЛЕДУЮЩАЯ СТАДИЯ</span></div>
-    </section>
-
-    <section class="frame frame--chem frame--bromine" id="frame-09" data-frame="8" data-family="chemistry" aria-labelledby="title-09">
-      <div class="chem__header"><a class="chem__badge" href="#frame-08"><span class="chem__mark">✳</span> CHEMICAL ARCHIVE</a><span class="chem__counter">02 <i>—</i> 03</span></div>
-      <video class="chem__object chem__video" id="bromineVideo" muted playsinline preload="none" poster="assets/chemical/bromine-still.jpg" aria-label="В сосуд наливают жидкий бром">
-        <source src="assets/chemical/bromine-pour.mp4" type="video/mp4">
-      </video>
-      <img class="chem__after" id="bromineStill" src="assets/chemical/bromine-still.jpg" alt="Стеклянный сосуд с тёмно-красным жидким бромом">
-      <div class="chem__copy"><h2 id="title-09">ЖИДКИЙ<br>БРОМ <span>(Br)</span></h2><p class="frame__copy">Тёмно-красная жидкость занимает основание сосуда.</p></div>
-      <div class="chem__elements chem__elements--active"><span>16 <b>S</b></span><span class="is-active">35 <b>Br</b></span></div>
-      <div class="chem__foot"><span>ХИМИЧЕСКАЯ КОЛЛЕКЦИЯ</span><span>СТАДИЯ 02</span></div>
-    </section>
-
-    <section class="frame frame--chem frame--reaction" id="frame-10" data-frame="9" data-family="chemistry" aria-labelledby="title-10">
-      <div class="chem__header"><a class="chem__badge" href="#frame-08"><span class="chem__mark">✳</span> CHEMICAL ARCHIVE</a><span class="chem__counter">03 <i>—</i> 03</span></div>
-      <img class="chem__reaction-still" src="assets/chemical/reaction-poster.jpg" alt="Стеклянный сосуд с бромом и серой перед реакцией">
-      <video class="chem__object chem__video" id="reactionVideo" muted playsinline preload="none" poster="assets/chemical/reaction-poster.jpg" aria-label="Сера и бром в финальной сцене опыта">
-        <source src="assets/chemical/reaction.mp4" type="video/mp4">
-      </video>
-      <div class="chem__copy"><h2 id="title-10">РЕАКЦИЯ<br>СЕРЫ <span>(Br + S)</span></h2><p class="frame__copy">Последовательность заканчивается резкой вспышкой и разлетающимся стеклом.</p></div>
-      <div class="chem__elements chem__elements--active"><span class="is-active">16 <b>S</b></span><span class="is-active">35 <b>Br</b></span></div>
-      <div class="chem__foot"><span>ХИМИЧЕСКАЯ КОЛЛЕКЦИЯ</span><span>КОНЕЦ ПОСЛЕДОВАТЕЛЬНОСТИ</span></div>
-    </section>
+    <div class="controls">
+      <p class="hint glass" id="instructions">
+        <svg class="mouse-icon" viewBox="0 0 24 30" fill="none" aria-hidden="true"><rect x="4" y="2" width="16" height="26" rx="8"/><path d="M12 2v11h8"/><path class="mouse-icon__right" d="M13 4a6 6 0 0 1 5 6v1h-5Z"/></svg>
+        <span>Нажмите правой кнопкой мыши на один из боксов,<br class="hint__break"> чтобы испытать удачу</span>
+      </p>
+      <button class="return-button glass" id="return-button" type="button" hidden>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 0 12" transform="translate(0 -3)"/></svg>
+        Выбрать другой бокс
+      </button>
+      <p class="feedback glass" id="feedback" hidden></p>
+    </div>
+    <div class="cursor-hint glass" id="cursor-hint" aria-hidden="true"><span>ПКМ</span> открыть бокс</div>
+    <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+    <noscript><p class="noscript glass">Включите JavaScript, чтобы открыть боксы.</p></noscript>
   </main>
-
-  <div class="progress-area" aria-hidden="true"><div class="progress-track"><span class="progress-track__fill" id="progressFill"></span><span class="progress-track__ticks"></span></div></div>
-  <div class="nav-arrows" aria-label="Управление кадрами"><button type="button" id="previousFrame" aria-label="Предыдущий кадр">↑</button><button type="button" id="nextFrame" aria-label="Следующий кадр">↓</button></div>
-  <script src="js.main.js" defer></script>
 </body>
 </html>
